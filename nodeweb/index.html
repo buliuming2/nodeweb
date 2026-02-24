@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>NeoBrowser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="browser">
+    <!-- 标签页栏 -->
+    <div class="tab-bar">
+      <div class="tabs-container" id="tabs-container">
+        <!-- 标签页由 JS 动态生成 -->
+      </div>
+      <button class="new-tab-btn" id="new-tab-btn">+</button>
+    </div>
+
+    <!-- 导航栏 -->
+    <div class="nav-bar">
+      <button class="nav-btn" id="back-btn">←</button>
+      <button class="nav-btn" id="forward-btn">→</button>
+      <button class="nav-btn" id="reload-btn">↻</button>
+      <button class="nav-btn" id="home-btn">🏠</button>
+      <input type="text" class="url-input" id="url-input" placeholder="输入网址或搜索">
+    </div>
+
+    <!-- 书签栏 -->
+    <div class="bookmarks-bar" id="bookmarks-bar">
+      <!-- 书签由 JS 动态生成 -->
+    </div>
+
+    <!-- 网页容器（使用 webview 显示页面） -->
+    <div class="webview-container" id="webview-container"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
