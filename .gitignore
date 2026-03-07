@@ -1,5 +1,6 @@
-nodeweb/node_modules/*
+node_modules/
 .zip
 C++/test
 C++/output/C++/test
 nodeweb-dev0.1.zip
+.vscode/settings.json
