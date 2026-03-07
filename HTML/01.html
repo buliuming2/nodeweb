@@ -1,7 +1,435 @@
-<h0>这是一个标题</h0>
-<h2>这是一个标题</h2>
-<h3>这是一个标题</h3>
-<p>这是一个段落。</p>
-<p>这是另外一个段落。</p>
-<a href="https://www.runoob.com">这是一个链接</a>
-<img src="/images/logo.png" width="258" height="39" />
+<!DOCTYPE html>
+<!-- 文档类型声明，告诉浏览器这是一个HTML5文档 -->
+<html lang="zh-CN">
+<!-- html根元素，lang属性指定页面语言为中文 -->
+
+<head>
+    <!-- 头部：包含页面的元数据、样式链接等，不会直接显示在页面中 -->
+    <meta charset="UTF-8">
+    <!-- 设置文档字符编码为UTF-8，支持显示中文和特殊符号 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 视口设置，让页面在移动端以合适比例显示，响应式必备 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- 指示IE浏览器使用最新渲染模式（可选但常用） -->
+    
+    <meta name="description" content="一个包含所有基础HTML元素的个人网站示例，用于学习HTML">
+    <!-- 页面描述，搜索引擎抓取时会显示，SEO重要元素 -->
+    <meta name="keywords" content="HTML, 学习, 个人网站, 前端入门">
+    <!-- 页面关键词（现在对SEO作用减弱，但仍可作为标识） -->
+    <meta name="author" content="学习示例">
+    <!-- 页面作者 -->
+    
+    <title>我的个人网站 · HTML全要素示例</title>
+    <!-- 浏览器标签页显示的标题，也是SEO重要部分 -->
+    
+    <!-- 内部样式：为了页面美观和清晰展示，这里写一点基础样式（不影响HTML学习核心） -->
+    <style>
+        /* 注释：CSS样式代码，用于让页面更好看，方便观察结构，不是HTML必须，但常配合使用 */
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            background: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        section, article, header, footer, aside, nav {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        img, video, iframe {
+            max-width: 100%;
+            border-radius: 12px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #f1f5f9;
+        }
+        button, input, select, textarea {
+            font-size: 1rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        /* 这部分样式只是为了让结构更清晰，实际学习中可用可不用 */
+    </style>
+    <!-- 样式结束 -->
+</head>
+
+<body>
+    <!-- 页面主体：所有可见内容都放在body里 -->
+
+    <!-- 页眉区域：通常包含网站标题、导航等 -->
+    <header>
+        <h1>👤 王晓明的个人空间</h1>
+        <!-- 一级标题，代表网站主标题 -->
+        <p>欢迎来到我的个人网站，这里<mark>几乎涵盖了所有基础HTML元素</mark>，并用注释解释了它们！</p>
+        <!-- mark标签：标记突出显示的文本，通常背景黄色 -->
+        
+        <!-- 导航栏：使用<nav>包裹链接列表，语义化表示导航区块 -->
+        <nav>
+            <h2>网站导航（演示nav）</h2>
+            <!-- 无序列表：常用作导航菜单结构 -->
+            <ul>
+                <li><a href="#about">关于我</a></li>
+                <!-- li表示列表项，a标签超链接，href指向页面内id锚点 -->
+                <li><a href="#skills">技能与进度</a></li>
+                <li><a href="#projects">项目作品</a></li>
+                <li><a href="#multimedia">多媒体演示</a></li>
+                <li><a href="#form-section">联系表单</a></li>
+                <li><a href="#table-demo">表格示例</a></li>
+            </ul>
+        </nav>
+        <!-- 说明：nav里的链接可以是相对路径、绝对路径或锚点 -->
+    </header>
+
+    <main>
+        <!-- main标签：文档主要内容，一个页面只有一个，便于屏幕阅读器和SEO -->
+
+        <!-- 第一部分：关于我（个人简介） -->
+        <section id="about">
+            <!-- section表示文档中的一个区块，有主题性，通常带标题 -->
+            <h2>🧑 关于我（section + 图文）</h2>
+            
+            <!-- figure标签：用于包裹图片、图表等，并可用figcaption添加标题 -->
+            <figure>
+                <!-- 图片演示：src可以使用本地路径或网络图片，alt属性在图片加载失败时显示文本，对无障碍很重要 -->
+                <img src="https://picsum.photos/id/1005/200/200" 
+                     alt="一张示例头像，来自LoremFlickr，现实中请替换为自己的头像" 
+                     width="200" height="200">
+                <figcaption>我的头像 —— 占位图片（img + figcaption）</figcaption>
+                <!-- figcaption为图片或插图提供说明文字 -->
+            </figure>
+
+            <p>
+                大家好，我是<strong>王晓明</strong>，一名<em>热爱前端的初学者</em>。
+                <!-- strong表示重要/强调，通常粗体；em表示强调语气，通常斜体 -->
+                我来自<abbr title="中华人民共和国">中国</abbr>，目前在学习HTML、CSS和JavaScript。
+                <!-- abbr标签表示缩写，title属性鼠标悬停显示全称 -->
+            </p>
+            <p>
+                这是我的个人网站，用于展示<mark>所有HTML必备标签</mark>。包括文本格式化：
+                <b>粗体（b）</b>, <i>斜体（i）</i>, <u>下划线（u）</u>, <s>删除线（s）</s>, 
+                <small>小号文字（small）</small>, <code>code代码片段</code>, 还有上标<sup>®</sup>和下标<sub>2</sub>。
+                <!-- 这些是文本格式化标签，各有语义或样式效果 -->
+            </p>
+
+            <!-- 引用示例 -->
+            <h3>引用（blockquote 和 q）</h3>
+            <blockquote cite="https://example.com">
+                <p>“成功是跌倒九次，爬起来十次。” —— 这是一段块引用，使用blockquote标签，通常有缩进。</p>
+            </blockquote>
+            <p>孔子曰：<q>学而时习之，不亦说乎？</q> 这是行内引用（q标签）。</p>
+            
+            <!-- 预格式化文本和代码块 -->
+            <h3>代码展示（pre + code）</h3>
+            <pre>
+                // 这是pre标签内的内容，会保留空格和换行
+                function hello() {
+                    console.log("Hello, world!");
+                }
+            </pre>
+            <p>你也可以用<code>&lt;pre&gt;</code>包裹代码块，但通常配合code使用。</p>
+            
+            <!-- 水平分割线 -->
+            <hr>
+            <!-- hr标签：表示段落级别的话题切换，通常显示为一条横线 -->
+        </section>
+
+        <!-- 第二部分：技能进度条 & 列表（展示进度、度量、定义列表） -->
+        <section id="skills">
+            <h2>📊 技能掌握（progress, meter, 列表）</h2>
+            
+            <h3>进度条 progress</h3>
+            <label for="html-progress">HTML 掌握程度：</label>
+            <progress id="html-progress" value="80" max="100">80%</progress>
+            <!-- progress用于显示任务完成进度，value和max属性决定比例 -->
+
+            <h3>度量衡 meter</h3>
+            <label for="rating">用户评分（meter）：</label>
+            <meter id="rating" value="3.5" min="0" max="5" low="2" high="4" optimum="3">3.5/5</meter>
+            <!-- meter表示已知范围的度量，比如分数、内存使用等，有low,high,optimum等属性 -->
+
+            <h3>无序列表（ul）—— 常用技能</h3>
+            <ul>
+                <li>HTML5 (包括语义标签)</li>
+                <li>CSS3 (Flex, Grid)</li>
+                <li>JavaScript (基础语法)</li>
+            </ul>
+
+            <h3>有序列表（ol）—— 学习路径</h3>
+            <ol start="1" type="I">
+                <!-- start设置起始编号，type指定编号类型（I罗马数字，A大写字母等） -->
+                <li>掌握HTML基本标签</li>
+                <li>学习CSS样式布局</li>
+                <li>入门JavaScript交互</li>
+            </ol>
+
+            <h3>定义列表（dl, dt, dd）—— 术语解释</h3>
+            <dl>
+                <dt>HTML</dt>
+                <dd>超文本标记语言，负责网页结构。</dd>
+                <dt>CSS</dt>
+                <dd>层叠样式表，负责网页样式。</dd>
+            </dl>
+        </section>
+
+        <!-- 第三部分：项目展示（使用article，以及内联框架iframe、图片响应式picture） -->
+        <section id="projects">
+            <h2>💼 项目作品（article + figure + picture）</h2>
+            
+            <!-- article标签：代表独立的自包含内容，如一篇文章、一个帖子 -->
+            <article>
+                <h3>项目一：个人博客系统</h3>
+                <p>这是一个使用<mark>HTML5</mark>搭建的静态博客模板，包含文章列表、详情页。</p>
+                <!-- 插入图片响应式示例：picture标签根据屏幕宽度提供不同图片 -->
+                <picture>
+                    <source media="(max-width: 600px)" srcset="https://picsum.photos/id/1015/300/200">
+                    <source media="(min-width: 601px)" srcset="https://picsum.photos/id/1015/500/300">
+                    <!-- picture内可以有多个source，根据media条件加载不同图片，实现响应式 -->
+                    <img src="https://picsum.photos/id/1015/400/250" alt="项目示例图 山脉">
+                    <!-- img作为回退，所有浏览器都会显示 -->
+                </picture>
+                <p>上面用picture标签演示了响应式图片，改变窗口大小试试？</p>
+                <details>
+                    <!-- details和summary：创建可折叠的详细信息控件 -->
+                    <summary>点击查看项目详情（details + summary）</summary>
+                    <p>项目使用了Flexbox布局，适配移动端。代码已上传至GitHub。</p>
+                </details>
+            </article>
+
+            <article>
+                <h3>项目二：在线名片</h3>
+                <p>一个极简风格的电子名片，包含联系人信息和社交链接。</p>
+                <!-- 用figure展示项目截图占位 -->
+                <figure>
+                    <img src="https://picsum.photos/id/1043/300/200" alt="名片预览">
+                    <figcaption>名片设计预览图</figcaption>
+                </figure>
+            </article>
+
+            <!-- 演示内联框架iframe -->
+            <h3>内联框架 iframe (嵌入其他页面)</h3>
+            <iframe src="https://www.example.com" title="示例网站" width="100%" height="200" style="border:1px solid gray;"></iframe>
+            <p>iframe用于在当前页面嵌入另一个HTML页面，这里展示了example.com（需联网）或可使用srcdoc内嵌内容。</p>
+            
+            <!-- srcdoc示例：不依赖外部网络，内嵌一段HTML代码 -->
+            <iframe srcdoc="<p style='color:blue;'>这是srcdoc属性生成的内部内容！</p>" width="100%" height="60"></iframe>
+            <p>srcdoc属性可以嵌入简单的HTML字符串，非常方便演示。</p>
+        </section>
+
+        <!-- 第四部分：多媒体演示 audio & video & svg & canvas -->
+        <section id="multimedia">
+            <h2>🎵 多媒体与嵌入元素（audio, video, svg, canvas）</h2>
+            
+            <h3>音频播放 audio</h3>
+            <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+                您的浏览器不支持audio标签。后备内容。
+            </audio>
+            <!-- controls显示播放控件，src指定音频文件，可以搭配source标签使用多种格式 -->
+
+            <h3>视频播放 video</h3>
+            <video controls width="400" poster="https://picsum.photos/id/1018/400/300">
+                <!-- poster指定视频未播放时的封面图 -->
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+                您的浏览器不支持video标签。
+            </video>
+            <p>video内可包含多个source提供不同格式，浏览器自动选择第一个支持的。</p>
+
+            <h3>内联SVG (矢量图)</h3>
+            <svg width="100" height="100" viewBox="0 0 100 100">
+                <!-- svg直接在HTML中绘制矢量图形 -->
+                <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
+                <rect x="20" y="20" width="60" height="60" fill="blue" opacity="0.3" />
+                您的浏览器不支持SVG。
+            </svg>
+            <p>svg标签可以内嵌矢量图形，无需图片文件。</p>
+
+            <h3>canvas (需要JavaScript绘图)</h3>
+            <canvas id="myCanvas" width="200" height="100" style="border:1px solid #ccc;">
+                您的浏览器不支持canvas。这是后备文字。
+            </canvas>
+            <p>canvas通常配合js绘制，这里只展示标签结构。</p>
+        </section>
+
+        <!-- 第五部分：表单（涵盖大部分表单控件） -->
+        <section id="form-section">
+            <h2>📝 联系表单（form + input + select + textarea + button）</h2>
+            <!-- form是表单容器，action指定提交地址，method为POST/GET -->
+            <form action="#" method="post">
+                <!-- fieldset对表单控件分组，legend提供分组标题 -->
+                <fieldset>
+                    <legend>基本信息（fieldset + legend）</legend>
+
+                    <p>
+                        <label for="name">姓名：</label>
+                        <!-- label关联表单控件，for指向控件id -->
+                        <input type="text" id="name" name="user_name" placeholder="例如：张三" required>
+                        <!-- input单行文本，type=text，required必填，placeholder占位提示 -->
+                    </p>
+                    <p>
+                        <label for="email">邮箱：</label>
+                        <input type="email" id="email" name="user_email" placeholder="name@example.com" required>
+                        <!-- type=email会验证邮箱格式 -->
+                    </p>
+                    <p>
+                        <label for="tel">电话：</label>
+                        <input type="tel" id="tel" name="user_tel" pattern="[0-9]{11}" placeholder="11位手机号">
+                        <!-- pattern用正则约束输入，这里简单示例 -->
+                    </p>
+                    <p>
+                        <label for="birthday">生日：</label>
+                        <input type="date" id="birthday" name="birthday">
+                        <!-- type=date显示日期选择器 -->
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>您的选择（单选框/复选框/下拉框）</legend>
+                    
+                    <p>职业方向：</p>
+                    <!-- 同一组单选框name相同，只能选一个 -->
+                    <input type="radio" id="frontend" name="career" value="frontend">
+                    <label for="frontend">前端开发</label><br>
+                    
+                    <input type="radio" id="backend" name="career" value="backend">
+                    <label for="backend">后端开发</label><br>
+                    
+                    <input type="radio" id="fullstack" name="career" value="fullstack">
+                    <label for="fullstack">全栈开发</label><br>
+
+                    <p>擅长的技能（复选框，可多选）：</p>
+                    <input type="checkbox" id="skill-html" name="skills" value="html">
+                    <label for="skill-html">HTML</label><br>
+                    <input type="checkbox" id="skill-css" name="skills" value="css">
+                    <label for="skill-css">CSS</label><br>
+                    <input type="checkbox" id="skill-js" name="skills" value="js">
+                    <label for="skill-js">JavaScript</label><br>
+
+                    <p>
+                        <label for="experience">工作经验（选择菜单）：</label>
+                        <select name="exp" id="experience">
+                            <option value="0-1">不到1年</option>
+                            <option value="1-3">1-3年</option>
+                            <option value="3-5" selected>3-5年</option>
+                            <!-- selected默认选中该项 -->
+                            <option value="5+">5年以上</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <label for="message">留言/建议：</label><br>
+                    <textarea id="message" name="user_message" rows="5" cols="50" placeholder="请输入内容..."></textarea>
+                    <!-- 多行文本输入框，rows和cols控制尺寸 -->
+                </p>
+
+                <p>
+                    <label for="color">你最喜欢的颜色：</label>
+                    <input type="color" id="color" name="color" value="#ff0000">
+                    <!-- 颜色选择器 -->
+                </p>
+
+                <p>
+                    <button type="submit">提交表单（submit按钮）</button>
+                    <button type="reset">重置（reset按钮）</button>
+                    <!-- button标签配合type，也可用input type=submit，button更灵活 -->
+                </p>
+            </form>
+        </section>
+
+        <!-- 第六部分：表格示例（table, thead, tbody, caption, colgroup等） -->
+        <section id="table-demo">
+            <h2>📋 表格（table, thead, tbody, colgroup, caption）</h2>
+            
+            <table>
+                <caption>2025年学习计划表（caption表格标题）</caption>
+                <!-- colgroup用于对列进行分组设置样式/属性 -->
+                <colgroup>
+                    <col style="background-color:#f0f9ff;">
+                    <col span="2" style="background-color:#ecfdf5;">
+                </colgroup>
+                <thead>
+                    <!-- 表头区域 -->
+                    <tr>
+                        <th>季度</th>
+                        <th>学习内容</th>
+                        <th>进度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 表格主体 -->
+                    <tr>
+                        <td>第一季度</td>
+                        <td>HTML + CSS 核心</td>
+                        <td>已完成</td>
+                    </tr>
+                    <tr>
+                        <td>第二季度</td>
+                        <td>JavaScript 基础</td>
+                        <td>进行中</td>
+                    </tr>
+                    <tr>
+                        <td>第三季度</td>
+                        <td>框架入门 (React/Vue)</td>
+                        <td>未开始</td>
+                    </tr>
+                </tbody>
+                <!-- 可选的tfoot脚注，此处省略 -->
+            </table>
+        </section>
+
+        <!-- 演示地址address标签、特殊字符和双向文本 -->
+        <section>
+            <h2>🔗 其他杂项（address, bdo, 实体字符）</h2>
+            <address>
+                <!-- address用于提供联系方式，通常斜体显示 -->
+                <strong>联系方式（address标签）：</strong><br>
+                邮箱：<a href="mailto:wang.xiaoming@example.com">wang.xiaoming@example.com</a><br>
+                电话：<a href="tel:+861234567890">+86 123 4567 890</a><br>
+                地址：中国 · 北京
+            </address>
+
+            <p>
+                <bdo dir="rtl">这段文字会从右向左显示，使用bdo标签</bdo>
+                <!-- bdo覆盖文字方向，dir=rtl从右向左 -->
+            </p>
+
+            <p>
+                常用字符实体：&copy; 版权符号，&amp; &符号，&lt; 小于号，&gt; 大于号，&nbsp; 不换行空格。
+            </p>
+        </section>
+    </main>
+
+    <!-- 页脚footer：包含版权信息、链接等 -->
+    <footer>
+        <p>&copy; 2025 王晓明的个人网站. 保留所有权利。</p>
+        <p>本页面为HTML学习示例，所有必要元素均已覆盖。使用<mark>注释</mark>标注含义。</p>
+        <!-- 页脚通常包含作者信息、版权等 -->
+        <p><a href="#">回到顶部 ↑</a></p>
+    </footer>
+</body>
+</html>

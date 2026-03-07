@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐舍 · 个人论坛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .forum-container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .forum-header {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            color: white;
+            padding: 1.8rem 2rem;
+        }
+        .forum-header h1 {
+            font-weight: 600;
+            font-size: 2rem;
+            letter-spacing: -0.01em;
+        }
+        .forum-header p {
+            color: #cbd5e1;
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+        }
+        .forum-main {
+            background: #f8fafc;
+            padding: 2rem;
+            min-height: 450px;
+        }
+        /* 动态内容区 */
+        .content-area {
+            transition: all 0.2s;
+        }
+        /* 帖子列表 */
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .post-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .post-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.3rem;
+        }
+        .post-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .post-content {
+            color: #1e293b;
+            line-height: 1.6;
+            font-size: 1rem;
+            word-wrap: break-word;
+        }
+        .admin-controls {
+            display: flex;
+            gap: 0.7rem;
+            justify-content: flex-end;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        .btn-icon {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-icon:hover {
+            background: #f1f5f9;
+        }
+        .btn-edit { color: #2563eb; border-color: #b9d4fd; }
+        .btn-delete { color: #b91c1c; border-color: #fecaca; }
+        .empty-posts {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #64748b;
+            background: #f1f5f9;
+            border-radius: 2rem;
+        }
+        /* 管理面板 / 密码框 */
+        .admin-panel, .login-box {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+        }
+        .login-box {
+            max-width: 380px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+        .login-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #0f172a;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            background: #f8fafc;
+        }
+        .login-box input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px #3b82f620;
+        }
+        .login-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-secondary:hover { background: #cbd5e1; }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 0.2rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 1.2rem;
+            font-size: 1rem;
+            background: #f1f5f9;
+        }
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .form-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 1.2rem;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #94a3b8;
+            cursor: pointer;
+        }
+        .back-link:hover { color: #2563eb; }
+        /* 底部 · 不起眼入口 */
+        .forum-footer {
+            background: #e9eef3;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #475569;
+            font-size: 0.9rem;
+            border-top: 1px solid #d1d9e6;
+        }
+        .hidden-entry {
+            color: #e6ecf3;        /* 几乎与背景同色，稍微深一丁点 */
+            text-decoration: none;
+            font-size: 1.3rem;
+            line-height: 1;
+            transition: color 0.1s;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .hidden-entry:hover {
+            color: #98a2b1;        /* 悬停稍微可见 */
+        }
+        .footer-note {
+            display: flex;
+            align-items: center;
+        }
+        .text-small {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="forum-container">
+    <header class="forum-header">
+        <h1>📋 隐舍 · 个人论坛</h1>
+        <p>安静角落 · 主页为公开浏览</p>
+    </header>
+
+    <main class="forum-main">
+        <!-- 动态内容由 JavaScript 渲染 -->
+        <div id="dynamicContent" class="content-area"></div>
+    </main>
+
+    <footer class="forum-footer">
+        <span>© 2025 个人论坛 · 隐舍</span>
+        <div class="footer-note">
+            <!-- 不起眼的白色小圆点按钮，点击进入管理路由 #/root -->
+            <a href="#/root" class="hidden-entry" title="root">●</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ----- 硬编码密码 -----
+        const ADMIN_PASSWORD = 'admin123';
+
+        // ----- 全局状态 -----
+        let posts = [];                          // 帖子数组
+        let isAuthenticated = false;              // 是否通过密码验证（仅用于/root区域）
+        let editingPostId = null;                 // 正在编辑的帖子ID
+
+        // ----- DOM 元素 -----
+        const contentDiv = document.getElementById('dynamicContent');
+
+        // ----- 工具函数 -----
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        // 保存到localStorage
+        function savePosts() {
+            localStorage.setItem('personal_forum_posts', JSON.stringify(posts));
+        }
+
+        // 加载初始数据
+        function loadPosts() {
+            const stored = localStorage.getItem('personal_forum_posts');
+            if (stored) {
+                try {
+                    posts = JSON.parse(stored);
+                } catch {
+                    posts = [];
+                }
+            }
+            if (!posts || posts.length === 0) {
+                posts = [
+                    { id: Date.now() - 100000, title: '欢迎来到隐舍', content: '这是一个极简个人论坛。主页公开浏览，管理后台位于 #/root，入口在底部不起眼的小白点。', date: new Date(Date.now() - 86400000).toISOString() },
+                    { id: Date.now() - 50000, title: '使用说明', content: '点击底部灰色小圆点进入管理验证，默认密码 admin123。验证后即可发布、编辑、删除帖子。', date: new Date().toISOString() }
+                ];
+                savePosts();
+            }
+        }
+
+        // 获取当前hash路径 (去除#，统一小写处理)
+        function getCurrentRoute() {
+            const hash = window.location.hash.slice(1).toLowerCase() || '/';  // 默认为'/'
+            return hash;
+        }
+
+        // ----- 渲染函数 -----
+        function render() {
+            const route = getCurrentRoute();
+            if (route === '/root' || route === 'root') {
+                renderAdminView();
+            } else {
+                renderPublicView();
+            }
+        }
+
+        // 渲染公开主页（无管理控件）
+        function renderPublicView() {
+            if (!posts.length) {
+                contentDiv.innerHTML = '<div class="empty-posts">📭 还没有任何帖子。</div>';
+                return;
+            }
+            const sorted = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
+            let html = '<div class="post-list">';
+            sorted.forEach(post => {
+                html += `
+                    <div class="post-card">
+                        <div class="post-title">${escapeHtml(post.title)}</div>
+                        <div class="post-meta">📅 ${new Date(post.date).toLocaleString('zh-CN', { hour12: false })}</div>
+                        <div class="post-content">${escapeHtml(post.content).replace(/\n/g, '<br>')}</div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+        // 渲染管理视图（可能显示登录框或管理面板）
+        function renderAdminView() {
+            // 如果未认证，显示登录框
+            if (!isAuthenticated) {
+                contentDiv.innerHTML = `
+                    <div class="login-box">
+                        <h3>🔐 管理员验证</h3>
+                        <input type="password" id="adminPasswordInput" placeholder="输入密码" autocomplete="off">
+                        <div class="login-actions">
+                            <button id="loginSubmitBtn" class="btn-primary">进入</button>
+                            <button id="loginBackBtn" class="btn-secondary">返回主页</button>
+                        </div>
+                    </div>
+                `;
+                // 绑定登录事件
+                const pwdInput = document.getElementById('adminPasswordInput');
+                const submitBtn = document.getElementById('loginSubmitBtn');
+                const backBtn = document.getElementById('loginBackBtn');
+
+                submitBtn.addEventListener('click', () => {
+                    const pwd = pwdInput.value;
+                    if (pwd === ADMIN_PASSWORD) {
+                        isAuthenticated = true;
+                        // 可选：用sessionStorage保持会话（刷新页面后失效，不主动持久化密码）
+                        // 重新渲染管理视图
+                        renderAdminView();
+                    } else {
+                        alert('密码错误');
+                        pwdInput.value = '';
+                    }
+                });
+
+                backBtn.addEventListener('click', () => {
+                    window.location.hash = '/';   // 回到主页
+                });
+
+                pwdInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') submitBtn.click();
+                });
+                return;
+            }
+
+            // 已认证：显示管理面板 + 带控件的帖子列表
+            let listHtml = '';
+            if (!posts.length) {
+                listHtml = '<div class="empty-posts">📭 还没有帖子，发布第一篇吧。</div>';
+            } else {
+                const sorted = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
+                listHtml = '<div class="post-list">';
+                sorted.forEach(post => {
+                    listHtml += `
+                        <div class="post-card" data-post-id="${post.id}">
+                            <div class="post-title">${escapeHtml(post.title)}</div>
+                            <div class="post-meta">📅 ${new Date(post.date).toLocaleString()}</div>
+                            <div class="post-content">${escapeHtml(post.content).replace(/\n/g, '<br>')}</div>
+                            <div class="admin-controls">
+                                <button class="btn-icon btn-edit" data-action="edit" data-id="${post.id}">✎ 编辑</button>
+                                <button class="btn-icon btn-delete" data-action="delete" data-id="${post.id}">🗑 删除</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                listHtml += '</div>';
+            }
+
+            const panelHtml = `
+                <div class="admin-panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem;">
+                        <h3 style="font-size:1.3rem;">✏️ 发布 / 编辑</h3>
+                        <button id="logoutAdminBtn" class="btn-secondary" style="padding:0.4rem 1rem;">🔒 退出管理</button>
+                    </div>
+                    <div class="form-group">
+                        <label>标题</label>
+                        <input type="text" id="postTitle" value="${escapeHtml(editingPostId ? (posts.find(p => p.id === editingPostId)?.title || '') : '')}" placeholder="帖子标题">
+                    </div>
+                    <div class="form-group">
+                        <label>内容</label>
+                        <textarea id="postContent" placeholder="写下你想说的...">${escapeHtml(editingPostId ? (posts.find(p => p.id === editingPostId)?.content || '') : '')}</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button id="submitPostBtn" class="btn-primary">${editingPostId ? '🔄 更新帖子' : '📌 发布帖子'}</button>
+                        <button id="cancelEditBtn" class="btn-secondary" ${!editingPostId ? 'style="display:none;"' : ''}>取消编辑</button>
+                    </div>
+                    <hr>
+                    <div style="margin-top:1rem;">
+                        <a href="#/" class="back-link">← 返回公开浏览</a>
+                    </div>
+                </div>
+                ${listHtml}
+            `;
+
+            contentDiv.innerHTML = panelHtml;
+
+            // 绑定管理面板事件
+            document.getElementById('submitPostBtn').addEventListener('click', handleSubmitPost);
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            if (cancelBtn) cancelBtn.addEventListener('click', cancelEdit);
+            document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+                isAuthenticated = false;
+                editingPostId = null;
+                window.location.hash = '/';   // 回到主页并清除认证
+            });
+
+            // 为帖子列表绑定编辑/删除事件（事件委托）
+            const listContainer = contentDiv.querySelector('.post-list');
+            if (listContainer) {
+                listContainer.addEventListener('click', (e) => {
+                    const btn = e.target.closest('button');
+                    if (!btn) return;
+                    const action = btn.getAttribute('data-action');
+                    const id = Number(btn.getAttribute('data-id'));
+                    if (!action || !id) return;
+                    if (action === 'edit') {
+                        editPost(id);
+                    } else if (action === 'delete') {
+                        deletePost(id);
+                    }
+                });
+            }
+        }
+
+        // ----- 管理操作函数 -----
+        function handleSubmitPost() {
+            const titleInput = document.getElementById('postTitle');
+            const contentInput = document.getElementById('postContent');
+            if (!titleInput || !contentInput) return;
+            const title = titleInput.value.trim();
+            const content = contentInput.value.trim();
+            if (!title || !content) {
+                alert('标题和内容不能为空');
+                return;
+            }
+
+            if (editingPostId) {
+                // 更新
+                const index = posts.findIndex(p => p.id === editingPostId);
+                if (index !== -1) {
+                    posts[index] = { ...posts[index], title, content, date: new Date().toISOString() };
+                }
+                editingPostId = null;
+            } else {
+                // 新建
+                posts.push({
+                    id: Date.now(),
+                    title,
+                    content,
+                    date: new Date().toISOString()
+                });
+            }
+            savePosts();
+            // 重新渲染管理视图（保持认证）
+            renderAdminView();
+        }
+
+        function cancelEdit() {
+            editingPostId = null;
+            renderAdminView();  // 刷新表单为空
+        }
+
+        function editPost(id) {
+            editingPostId = id;
+            renderAdminView();  // 重新填充表单
+        }
+
+        function deletePost(id) {
+            if (!confirm('确定删除这篇帖子吗？')) return;
+            posts = posts.filter(p => p.id !== id);
+            if (editingPostId === id) editingPostId = null;
+            savePosts();
+            renderAdminView();
+        }
+
+        // ----- 路由变化处理 -----
+        window.addEventListener('hashchange', () => {
+            // 当离开/root时，如果之前是认证状态，可以保留认证（方便返回），也可以清空，为了安全我们保持认证，但用户主动退出管理会清除
+            // 如果从/root切换到其他路由，保持认证，再次进入/root时直接显示管理面板
+            render();
+        });
+
+        // ----- 初始化 -----
+        loadPosts();
+        render();
+
+        // 处理直接访问 /root 但未认证的情况，已在render中处理
+    })();
+</script>
+</body>
+</html>
